@@ -1,0 +1,1 @@
+export default function Page(){return (<div className='container section'><h1 className='text-3xl font-bold mb-4'>Blog</h1><p>Presto online: guide per italiani all’estero su pensione, investimenti e risparmio.</p></div>)}

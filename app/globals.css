@@ -1,0 +1,44 @@
+
+@tailwind base; @tailwind components; @tailwind utilities;
+
+:root { --brand-1:#0b3a86; --brand-2:#1e62d0; --ink:#0f172a; }
+html,body{scroll-behavior:smooth}
+.container{max-width:1200px; margin:0 auto; padding:0 1rem}
+.section{padding:6rem 0}
+.card{@apply bg-white rounded-2xl shadow-sm border border-gray-100}
+.btn-primary{@apply inline-flex items-center gap-2 bg-blue-600 text-white font-semibold px-6 py-3 rounded-xl; transition:all .2s ease}
+.btn-primary:hover{transform:translateY(-1px); filter:brightness(1.03)}
+.h2{@apply text-3xl font-bold mb-6}
+
+@keyframes gradientShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.dynamic-bg{
+  position:absolute; inset:0;
+  background: radial-gradient(60% 60% at 20% 10%, rgba(255,255,255,.3), transparent 60%),
+              radial-gradient(50% 50% at 80% 20%, rgba(255,255,255,.15), transparent 60%),
+              linear-gradient(135deg, #0b3a86, #1e62d0, #0ea5e9);
+  background-size: 200% 200%;
+  animation: gradientShift 18s ease infinite;
+  filter:saturate(110%) contrast(105%);
+}
+.hero-kb{animation: kb 18s ease-in-out infinite}
+@keyframes kb{
+  0%{transform:scale(1) translateY(0)}
+  50%{transform:scale(1.06) translateY(-6px)}
+  100%{transform:scale(1) translateY(0)}
+}
+
+/* scroll reveal */
+.reveal{opacity:0; transform:translateY(12px); transition: all .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1; transform:none}
+
+/* subtle glass */
+.glass{backdrop-filter: blur(10px); background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);}
+
+/* marquee */
+.marquee{display:flex; overflow:hidden; gap:3rem}
+.marquee-track{display:flex; gap:3rem; animation: marquee 22s linear infinite}
+@keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)}}
